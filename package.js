@@ -5,8 +5,8 @@ Package.describe({
   git: 'https://github.com/eventedmind/iron-location.git'
 });
 
-Package.on_use(function (api) {
-  api.versionsFrom('METEOR@1.10.2');
+Package.onUse(function (api) {
+  api.versionsFrom('METEOR@2.3');
 
   api.use('underscore');
   api.use('tracker');
@@ -19,19 +19,19 @@ Package.on_use(function (api) {
 
   api.use('appcache', {weak: true});
 
-  api.add_files('lib/utils.js', 'client');
-  api.add_files('lib/state.js', 'client');
-  api.add_files('lib/location.js', 'client');
+  api.addFiles('lib/utils.js', 'client');
+  api.addFiles('lib/state.js', 'client');
+  api.addFiles('lib/location.js', 'client');
 
   api.export(['urlToHashStyle', 'urlFromHashStyle'], 'client', {testOnly: true});
 });
 
-Package.on_test(function (api) {
-  api.versionsFrom('METEOR@1.10.2');
+Package.onTest(function (api) {
+  api.versionsFrom('METEOR@2.3');
 
   api.use('iron:location');
   api.use('tinytest');
   api.use('test-helpers');
 
-  api.add_files('test/location_test.js', 'client');
+  api.addFiles('test/location_test.js', 'client');
 });
